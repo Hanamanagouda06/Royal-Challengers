@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanumanthgouda | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0d0d0d;
+            --bg-secondary: #161616;
+            --gold: #FFD700;
+            --gold-dim: rgba(255, 215, 0, 0.25);
+            --text-main: #f4f4f4;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(13, 13, 13, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--gold-dim);
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6rem 8% 3rem;
+            border-bottom: 1px solid var(--gold-dim);
+            gap: 3rem;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.9rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.85rem;
+            border-radius: 50px;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--gold);
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: #0d0d0d;
+            border: 1px solid var(--gold);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold-dim);
+        }
+
+        /* Profile Image Frame */
+        .hero-image {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            flex-shrink: 0;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--gold-dim);
+            background-color: var(--bg-secondary);
+            z-index: 2;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 8%;
+            border-bottom: 1px solid var(--gold-dim);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            display: inline-block;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 0.4rem;
+        }
+
+        /* About & Details Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-card, .info-card, .focus-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--gold-dim);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .about-card p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.12);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Skills / Focus Area */
+        .cards-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .focus-card {
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .focus-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .focus-card h3 {
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .focus-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* Contact & Footer */
+        .contact-box {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 8%;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 850px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 7rem;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+            .hero-image {
+                width: 240px;
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <a href="#" class="logo">HG.</a>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#highlights">Focus</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="badge">2nd Year MBA Student • Mandya</span>
+            <h1>Hi, I'm <span>Hanumanthgouda</span></h1>
+            <p>Combining business acumen with visual storytelling. Currently pursuing my 2nd year MBA in Mandya with a strong creative passion for editing and digital media.</p>
+            <div class="btn-group">
+                <a href="mailto:0622gowda@gmail.com" class="btn btn-primary">Get In Touch</a>
+                <!-- Replace '#' below with your actual LinkedIn profile URL -->
+                <a href="#" target="_blank" class="btn btn-outline">LinkedIn Profile</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <!-- Upload your photo to your GitHub repo and name it 'profile.jpg' -->
+            <img src="profile.jpg" alt="Hanumanthgouda">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="grid-2">
+            <div class="about-card">
+                <p>I am Hanumanthgouda, a dedicated 2nd-year MBA student based in Mandya. My academic journey equips me with strategic thinking, management principles, and analytical problem-solving skills.</p>
+                <p>Alongside my management studies, I have a deep passion for <strong>editing</strong>—crafting engaging visual stories, refining content, and paying close attention to detail. I enjoy bridging structured business strategy with creative execution.</p>
+            </div>
+
+            <div class="info-card">
+                <ul class="info-list">
+                    <li><span class="info-label">Name</span><span>Hanumanthgouda</span></li>
+                    <li><span class="info-label">Education</span><span>2nd MBA</span></li>
+                    <li><span class="info-label">City</span><span>Mandya</span></li>
+                    <li><span class="info-label">Passion</span><span>Editing</span></li>
+                    <li><span class="info-label">Email</span><span>0622gowda@gmail.com</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus / Strengths Section -->
+    <section id="highlights">
+        <h2 class="section-title">Core Strengths</h2>
+        <div class="cards-row">
+            <div class="focus-card">
+                <h3>Creative Editing</h3>
+                <p>Passionate about visual pacing, clean cuts, color balance, and transforming raw footage or media into polished, impactful stories.</p>
+            </div>
+            <div class="focus-card">
+                <h3>Business & Management</h3>
+                <p>Developing strong foundations in organizational strategy, marketing, leadership, and operations through my 2nd year MBA program.</p>
+            </div>
+            <div class="focus-card">
+                <h3>Detail-Oriented Execution</h3>
+                <p>Combining structured analytical planning with a sharp creative eye to deliver high-quality results on time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-box">
+            <h2 class="section-title">Let's Connect</h2>
+            <p>Whether you want to discuss MBA opportunities, creative editing projects, or collaborations, feel free to reach out.</p>
+            <div class="btn-group" style="justify-content: center;">
+                <a href="mailto:0622gowda@gmail.com" class="btn btn-primary">0622gowda@gmail.com</a>
+                <!-- Replace '#' below with your actual LinkedIn profile URL -->
+                <a href="#" target="_blank" class="btn btn-outline">Connect on LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Hanumanthgouda • Mandya. Built for GitHub Pages.</p>
+    </footer>
+
+</body>
+</html>
